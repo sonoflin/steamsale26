@@ -217,6 +217,20 @@ const games = [
   }
 ];
 
+const sharedPicksParam = new URLSearchParams(window.location.search).get("picks");
+const validGameIds = new Set(games.map(game => game.id));
+
+function loadInitialShortlist() {
+  if (sharedPicksParam !== null) {
+    return sharedPicksParam.split(",").map(Number).filter(id => validGameIds.has(id));
+  }
+  try {
+    return JSON.parse(localStorage.getItem("lobby-seven-shortlist") || "[]").map(Number).filter(id => validGameIds.has(id));
+  } catch {
+    return [];
+  }
+}
+
 const state = {
   filter: "full",
   crewSize: 7,
@@ -225,8 +239,12 @@ const state = {
   search: "",
   sort: "fit",
   limit: 12,
-  shortlist: new Set(JSON.parse(localStorage.getItem("lobby-seven-shortlist") || "[]"))
+  shortlist: new Set(loadInitialShortlist())
 };
+
+if (sharedPicksParam !== null) {
+  localStorage.setItem("lobby-seven-shortlist", JSON.stringify([...state.shortlist]));
+}
 
 const grid = document.querySelector("#game-grid");
 const resultCount = document.querySelector("#result-count");
@@ -239,7 +257,9 @@ const experienceInput = document.querySelector("#experience-filter");
 const budgetInput = document.querySelector("#budget-filter");
 const filterDescription = document.querySelector("#filter-description");
 const toast = document.querySelector("#toast");
+const pickerDialog = document.querySelector("#picker-dialog");
 let toastTimer;
+let currentPick = null;
 
 const filterCopy = {
   full: crew => `Fits ${crew} players in one supported mode`,
@@ -454,6 +474,85 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
+function rollGame() {
+  const pool = getFilteredGames();
+  if (!pool.length) {
+    showToast("No games match those filters");
+    return;
+  }
+  const alternatives = currentPick && pool.length > 1 ? pool.filter(game => game.id !== currentPick.id) : pool;
+  currentPick = alternatives[Math.floor(Math.random() * alternatives.length)];
+  renderPicker();
+  if (!pickerDialog.open) pickerDialog.showModal();
+}
+
+function renderPicker() {
+  if (!currentPick) return;
+  document.querySelector("#picker-title").textContent = currentPick.title;
+  document.querySelector("#picker-why").textContent = currentPick.why;
+  document.querySelector("#picker-image").src = currentPick.image;
+  document.querySelector("#picker-image").alt = `${currentPick.title} Steam artwork`;
+  document.querySelector("#picker-mode").textContent = currentPick.mode;
+  document.querySelector("#picker-steam").href = `https://store.steampowered.com/app/${currentPick.id}/`;
+  document.querySelector("#picker-facts").innerHTML = `
+    <span>${currentPick.cap}</span>
+    <span>${money(currentPick.price)} each</span>
+    <span>${currentPick.review}% positive</span>
+    <span>${currentPick.fit} LAN fit</span>`;
+  const saved = state.shortlist.has(currentPick.id);
+  const saveButton = document.querySelector("#picker-save");
+  saveButton.textContent = saved ? "Already shortlisted ✓" : "Add to shortlist";
+  saveButton.disabled = saved;
+}
+
+function saveCurrentPick() {
+  if (!currentPick || state.shortlist.has(currentPick.id)) return;
+  state.shortlist.add(currentPick.id);
+  persistShortlist();
+  updateShortlistCounts();
+  renderGames();
+  renderShortlist();
+  renderPicker();
+  showToast(`${currentPick.title} added`);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      // Fall through to the selection-based copy for embedded browsers.
+    }
+  }
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.appendChild(field);
+  field.select();
+  document.execCommand("copy");
+  field.remove();
+}
+
+async function shareShortlist() {
+  if (!state.shortlist.size) {
+    showToast("Shortlist a game first");
+    return;
+  }
+  const isLocalPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  const url = new URL(isLocalPreview ? "https://sonoflin.github.io/steamsale26/" : window.location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("picks", [...state.shortlist].join(","));
+  try {
+    await copyText(url.toString());
+    showToast("Share link copied");
+  } catch {
+    showToast("Could not copy the link");
+  }
+}
+
 function setView(view) {
   document.querySelectorAll("[data-view-panel]").forEach(panel => panel.classList.toggle("active", panel.dataset.viewPanel === view));
   document.querySelectorAll(".nav-item[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
@@ -573,6 +672,17 @@ document.querySelector("#clear-shortlist").addEventListener("click", () => {
   renderGames();
 });
 
+document.querySelector("#share-shortlist").addEventListener("click", shareShortlist);
+document.querySelector("#pick-for-us").addEventListener("click", rollGame);
+document.querySelector("#reroll-game").addEventListener("click", rollGame);
+document.querySelector("#picker-save").addEventListener("click", saveCurrentPick);
+document.querySelector("#close-picker").addEventListener("click", () => pickerDialog.close());
+pickerDialog.addEventListener("click", event => {
+  const bounds = pickerDialog.getBoundingClientRect();
+  const outside = event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
+  if (outside) pickerDialog.close();
+});
+
 document.querySelector("#add-starter-pack").addEventListener("click", () => {
   [431240, 880940, 2956680, 892970, 563560, 700330, 477160, 242760].forEach(id => state.shortlist.add(id));
   persistShortlist();
@@ -597,3 +707,6 @@ document.querySelector(".hero-copy > p").textContent = `${games.length} research
 updateShortlistCounts();
 renderGames();
 renderShortlist();
+if (sharedPicksParam !== null && state.shortlist.size) {
+  setTimeout(() => showToast(`${state.shortlist.size} shared picks loaded`), 250);
+}

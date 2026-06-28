@@ -8,7 +8,7 @@
     <title>Lobby Seven — LAN Weekend Picker</title>
     <link rel="preconnect" href="https://shared.akamai.steamstatic.com" />
     <link rel="preconnect" href="https://store.steampowered.com" />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=6" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to games</a>
@@ -120,7 +120,10 @@
                   <h2 id="catalog-title">Find your kind of chaos</h2>
                   <p id="catalog-subtitle">Defaulted to games where all seven can play at once.</p>
                 </div>
-                <div class="result-summary"><strong id="result-count">0</strong><span>matches</span></div>
+                <div class="section-tools">
+                  <button class="shuffle-btn" id="pick-for-us" type="button"><span aria-hidden="true">⚄</span> Pick for us</button>
+                  <div class="result-summary"><strong id="result-count">0</strong><span>matches</span></div>
+                </div>
               </div>
 
               <div class="filter-panel">
@@ -294,7 +297,13 @@
               <div><span class="kicker">YOUR MAYBE PILE</span><h1>Build the lobby.</h1><p>Every total assumes seven separate Steam copies. Free games still count as excellent financial planning.</p></div>
               <div class="shortlist-total-card"><span>ALL 7 COPIES</span><strong id="shortlist-group-total">$0.00</strong><small id="shortlist-per-person">$0.00 per person</small></div>
             </section>
-            <div class="shortlist-toolbar"><div><b id="shortlist-title-count">0 games</b><span id="shortlist-savings">$0.00 saved vs. list</span></div><button id="clear-shortlist" type="button">Clear shortlist</button></div>
+            <div class="shortlist-toolbar">
+              <div><b id="shortlist-title-count">0 games</b><span id="shortlist-savings">$0.00 saved vs. list</span></div>
+              <div class="shortlist-actions">
+                <button class="share-picks-btn" id="share-shortlist" type="button">Copy share link <span>↗</span></button>
+                <button id="clear-shortlist" type="button">Clear shortlist</button>
+              </div>
+            </div>
             <div class="shortlist-grid" id="shortlist-grid"></div>
             <div class="shortlist-empty" id="shortlist-empty">
               <div class="empty-heart">♡</div>
@@ -342,8 +351,25 @@
       <small>Steam and game artwork are property of their respective owners. Sale ends July 9, 2026; storefront prices can change.</small>
     </dialog>
 
+    <dialog class="picker-dialog" id="picker-dialog">
+      <button class="dialog-close" id="close-picker" type="button" aria-label="Close game picker">×</button>
+      <div class="picker-copy">
+        <span class="kicker">THE ROOM HAS SPOKEN</span>
+        <h2 id="picker-title">Your next game</h2>
+        <p id="picker-why"></p>
+        <div class="picker-facts" id="picker-facts"></div>
+        <div class="picker-actions">
+          <button class="primary-btn" id="picker-save" type="button">Add to shortlist</button>
+          <button class="secondary-btn" id="reroll-game" type="button"><span aria-hidden="true">⚄</span> Reroll</button>
+          <a class="picker-steam" id="picker-steam" href="#" target="_blank" rel="noreferrer">Steam ↗</a>
+        </div>
+        <small>Roulette only chooses from the games matching your current filters.</small>
+      </div>
+      <div class="picker-art"><img id="picker-image" src="" alt="" /><span id="picker-mode"></span></div>
+    </dialog>
+
     <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><b>Added to shortlist</b></div>
 
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>

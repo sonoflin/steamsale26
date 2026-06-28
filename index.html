@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1116" />
+    <meta name="description" content="A researched Steam Summer Sale 2026 shortlist for a seven-player PC LAN." />
+    <title>Lobby Seven — LAN Weekend Picker</title>
+    <link rel="preconnect" href="https://shared.akamai.steamstatic.com" />
+    <link rel="preconnect" href="https://store.steampowered.com" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to games</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#" aria-label="Lobby Seven home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span><b>LOBBY</b><em>SEVEN</em></span>
+        </a>
+
+        <nav class="side-nav">
+          <button class="nav-item active" data-view="discover" type="button">
+            <span class="nav-icon" aria-hidden="true">⌁</span>
+            Discover
+          </button>
+          <button class="nav-item" data-view="planner" type="button">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            Weekend plan
+          </button>
+          <button class="nav-item" data-view="shortlist" type="button">
+            <span class="nav-icon" aria-hidden="true">♡</span>
+            Shortlist
+            <span class="nav-count" id="nav-shortlist-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sale-card">
+          <div class="sale-card-top">
+            <span class="live-dot"></span>
+            Steam sale live
+          </div>
+          <strong>12 days left</strong>
+          <span>Ends Jul 9 · 10:00 AM</span>
+          <div class="sale-progress" aria-hidden="true"><i></i></div>
+          <small>Phoenix time (MST)</small>
+        </div>
+
+        <div class="crew-card">
+          <span class="eyebrow">CREW SIZE</span>
+          <div class="crew-row">
+            <strong>07</strong>
+            <div class="seat-stack" aria-label="Seven players">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <span class="crew-status"><i></i> Full lobby locked</span>
+        </div>
+
+        <button class="research-link" id="open-methodology" type="button">How we picked these <span>↗</span></button>
+      </aside>
+
+      <div class="main-wrap">
+        <header class="mobile-header">
+          <a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>LOBBY</b><em>SEVEN</em></span></a>
+          <button class="mobile-shortlist" data-view="shortlist" type="button">♡ <span id="mobile-shortlist-count">0</span></button>
+        </header>
+
+        <main id="main-content">
+          <section class="view active" id="discover-view" data-view-panel="discover">
+            <div class="topbar">
+              <div class="crumb"><span>LAN WEEKEND</span><i>/</i><b>SUMMER 2026</b></div>
+              <div class="data-stamp"><span class="live-dot"></span> Steam US prices checked Jun 27</div>
+            </div>
+
+            <section class="hero" aria-labelledby="hero-title">
+              <div class="hero-copy">
+                <span class="kicker">THE SEVEN-PLAYER SHORTLIST</span>
+                <h1 id="hero-title">Seven seats.<br /><span>Zero filler.</span></h1>
+                <p>33 researched games, ranked for one gloriously irresponsible LAN weekend. Real player caps, real sale prices, and the caveats that store pages bury.</p>
+                <div class="hero-actions">
+                  <button class="primary-btn" id="jump-to-games" type="button">See the full-squad picks <span>↓</span></button>
+                  <button class="text-btn" data-view="planner" type="button">Steal our weekend plan <span>→</span></button>
+                </div>
+              </div>
+
+              <div class="hero-pick">
+                <div class="pick-art">
+                  <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2956680/fe35f7df77eec6a5432a3ff25d5f2bff49d25f7c/header.jpg" alt="LORT game artwork" />
+                  <span class="pick-label">#1 NEW CHAOS PICK</span>
+                  <span class="pick-cap">1–8<br /><small>CO-OP</small></span>
+                </div>
+                <div class="pick-body">
+                  <div>
+                    <span class="pick-overline">THE 2026 WILDCARD</span>
+                    <h2>LORT</h2>
+                    <p>Drop-in roguelite runs, eight real slots, minimal homework. Exactly the kind of escalating nonsense a LAN needs.</p>
+                  </div>
+                  <div class="pick-price">
+                    <span><s>$14.99</s><b>−35%</b></span>
+                    <strong>$9.74</strong>
+                    <small>$68.18 for all 7</small>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="signal-strip" aria-label="Shortlist highlights">
+              <div><span>FULL-SQUAD PICKS</span><strong id="full-squad-stat">27</strong><small>7+ supported</small></div>
+              <div><span>CHEAPEST BUY-IN</span><strong>$1.49</strong><small>Golf / DST</small></div>
+              <div><span>BEST REVIEWED</span><strong>98%</strong><small>Stardew / L4D2</small></div>
+              <div><span>FREE ROUNDS</span><strong>03</strong><small>zero-risk installs</small></div>
+            </section>
+
+            <section class="catalog" id="game-catalog" aria-labelledby="catalog-title">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">THE BOARD</span>
+                  <h2 id="catalog-title">Find your kind of chaos</h2>
+                  <p id="catalog-subtitle">Defaulted to games where all seven can play at once.</p>
+                </div>
+                <div class="result-summary"><strong id="result-count">0</strong><span>matches</span></div>
+              </div>
+
+              <div class="filter-panel">
+                <label class="search-box" for="game-search">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="game-search" type="search" placeholder="Search games, vibes, or genres…" autocomplete="off" />
+                  <kbd>/</kbd>
+                </label>
+                <label class="sort-control" for="sort-games">
+                  <span>Sort</span>
+                  <select id="sort-games">
+                    <option value="fit">LAN fit</option>
+                    <option value="price">Price: low first</option>
+                    <option value="discount">Biggest discount</option>
+                    <option value="reviews">Player reviews</option>
+                    <option value="capacity">Lobby size</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="facet-row">
+                <div class="crew-size-filter" role="group" aria-labelledby="crew-size-label">
+                  <span id="crew-size-label">Crew size</span>
+                  <div>
+                    <button type="button" data-crew-size="4" aria-pressed="false">4</button>
+                    <button type="button" data-crew-size="5" aria-pressed="false">5</button>
+                    <button type="button" data-crew-size="6" aria-pressed="false">6</button>
+                    <button class="active" type="button" data-crew-size="7" aria-pressed="true">7</button>
+                    <button type="button" data-crew-size="8" aria-pressed="false">8</button>
+                    <button type="button" data-crew-size="10" aria-pressed="false">10+</button>
+                  </div>
+                </div>
+
+                <label class="facet-select" for="experience-filter">
+                  <span>Experience</span>
+                  <select id="experience-filter">
+                    <option value="all">All experiences</option>
+                    <option value="coop">Co-op adventure</option>
+                    <option value="party">Party & chaos</option>
+                    <option value="survival">Survival & building</option>
+                    <option value="shooter">Shooters</option>
+                    <option value="strategy">Strategy</option>
+                    <option value="social">Social deduction</option>
+                    <option value="racing">Racing</option>
+                  </select>
+                </label>
+
+                <label class="facet-select" for="budget-filter">
+                  <span>Price / person</span>
+                  <select id="budget-filter">
+                    <option value="all">Any budget</option>
+                    <option value="free">Free only</option>
+                    <option value="5">Under $5</option>
+                    <option value="10">Under $10</option>
+                    <option value="15">Under $15</option>
+                    <option value="25">Under $25</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="chip-row" role="group" aria-label="Filter by player support">
+                <button class="filter-chip active" data-filter="full" type="button"><span class="chip-icon">●</span> <span id="fit-filter-label">Fits all 7</span></button>
+                <button class="filter-chip" data-filter="all" type="button">Ignore crew size</button>
+                <button class="filter-chip" data-filter="quick" type="button">Quick rounds</button>
+                <button class="filter-chip" data-filter="campaign" type="button">Deep dives</button>
+                <button class="filter-chip" data-filter="easy" type="button">Easy setup</button>
+                <button class="filter-chip" data-filter="lan" type="button">Native LAN</button>
+                <button class="filter-chip" data-filter="split" type="button">Split squads</button>
+              </div>
+
+              <div class="active-filter-line">
+                <span id="filter-description">Showing true 7+ player modes</span>
+                <button id="clear-filters" type="button">Reset filters</button>
+              </div>
+
+              <div class="game-grid" id="game-grid" aria-live="polite"></div>
+
+              <div class="empty-state" id="empty-state" hidden>
+                <span>∅</span>
+                <h3>No lobby found</h3>
+                <p>Try a broader filter or a less suspicious search term.</p>
+                <button class="secondary-btn" id="empty-reset" type="button">Reset filters</button>
+              </div>
+
+              <button class="load-more" id="load-more" type="button"><span>Show more picks</span><small id="load-more-count"></small></button>
+            </section>
+
+            <section class="smart-skip">
+              <span class="smart-skip-icon">!</span>
+              <div>
+                <span class="eyebrow">SMART SKIP</span>
+                <h3>Factorio is superb — and $35 today.</h3>
+                <p>It supports big multiplayer beautifully, but it does not participate in seasonal sales. Buy it whenever; there is no Summer Sale urgency.</p>
+              </div>
+              <a href="https://store.steampowered.com/app/427520/Factorio/" target="_blank" rel="noreferrer">View on Steam ↗</a>
+            </section>
+
+            <footer class="site-footer">
+              <div><b>LOBBY SEVEN</b><span>Built for one excellent weekend.</span></div>
+              <p>Prices are USD per copy, before tax. Player caps can be mode- or server-specific; caveats are shown on each card.</p>
+              <button id="open-sources" type="button">Data & sources</button>
+            </footer>
+          </section>
+
+          <section class="view" id="planner-view" data-view-panel="planner">
+            <div class="topbar">
+              <div class="crumb"><span>LAN WEEKEND</span><i>/</i><b>RUN OF SHOW</b></div>
+              <button class="back-link" data-view="discover" type="button">← Back to games</button>
+            </div>
+
+            <section class="planner-hero">
+              <span class="kicker">A NO-DEAD-AIR WEEKEND</span>
+              <h1>Three days. Seven chairs.<br /><span>One excellent alibi.</span></h1>
+              <p>Start instantly, escalate gradually, and save the games with setup friction for when everyone has food and patience.</p>
+              <div class="planner-pack">
+                <div>
+                  <span>NO-REGRETS STARTER PACK</span>
+                  <b>8 games · every mood covered</b>
+                </div>
+                <div><small>PER PERSON</small><strong>$40.59</strong></div>
+                <div><small>ALL 7 COPIES</small><strong>$284.13</strong></div>
+                <button id="add-starter-pack" type="button">Add pack to shortlist</button>
+              </div>
+            </section>
+
+            <section class="schedule" aria-label="Suggested LAN schedule">
+              <article class="day-block friday">
+                <header><span>DAY 01</span><h2>Friday · Break the seal</h2><p>Low setup. Immediate yelling.</p></header>
+                <div class="schedule-list">
+                  <div class="time-slot"><time>6:00</time><span class="slot-line"></span><div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431240/header.jpg" alt="" /><span><small>ARRIVALS · 45 MIN</small><b>Golf With Your Friends</b><em>Everyone can join while pizza logistics collapse.</em></span><strong>$1.49</strong></div></div>
+                  <div class="time-slot"><time>7:15</time><span class="slot-line"></span><div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/header.jpg" alt="" /><span><small>MAIN EVENT · 90 MIN</small><b>Pummel Party</b><em>Mario Party energy, but friendships have health bars.</em></span><strong>$8.99</strong></div></div>
+                  <div class="time-slot"><time>9:15</time><span class="slot-line"></span><div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2956680/fe35f7df77eec6a5432a3ff25d5f2bff49d25f7c/header.jpg" alt="" /><span><small>DEEPER RUN · 2–3 HRS</small><b>LORT</b><em>Build-breaking co-op nonsense without a tutorial tax.</em></span><strong>$9.74</strong></div></div>
+                </div>
+              </article>
+
+              <article class="day-block saturday">
+                <header><span>DAY 02</span><h2>Saturday · The long haul</h2><p>Commit to the bit.</p></header>
+                <div class="schedule-list">
+                  <div class="time-slot"><time>11:00</time><span class="slot-line"></span><div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/de0bdcf6c008c508a79d8e75eb91fc67f4bebd5d/header.jpg" alt="" /><span><small>CAMPAIGN · 5+ HRS</small><b>Valheim</b><em>One server, ten slots, a house everyone will over-design.</em></span><strong>$9.99</strong></div></div>
+                  <div class="time-slot"><time>5:30</time><span class="slot-line"></span><div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/228380/header.jpg" alt="" /><span><small>PALATE CLEANSER · 60 MIN</small><b>Wreckfest</b><em>24-player racing and a deeply healthy demolition derby.</em></span><strong>$2.99</strong></div></div>
+                  <div class="time-slot"><time>8:00</time><span class="slot-line"></span><div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/602960/header.jpg" alt="" /><span><small>NIGHT SHIFT · 3 HRS</small><b>Barotrauma</b><em>Assign jobs. Ignore jobs. Quietly blame the engineer.</em></span><strong>$17.49</strong></div></div>
+                </div>
+              </article>
+
+              <article class="day-block sunday">
+                <header><span>DAY 03</span><h2>Sunday · Empty the clip</h2><p>Fast wins before checkout.</p></header>
+                <div class="schedule-list">
+                  <div class="time-slot"><time>10:00</time><span class="slot-line"></span><div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/563560/header.jpg" alt="" /><span><small>FREEBIE · 90 MIN</small><b>Alien Swarm: Reactive Drop</b><em>Eight-player tactical co-op. Free and surprisingly excellent.</em></span><strong>FREE</strong></div></div>
+                  <div class="time-slot"><time>12:00</time><span class="slot-line"></span><div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/477160/61fc37ab66cdda1119ec6b56c2c06c9ad0179842/header.jpg" alt="" /><span><small>FINALE · 60–90 MIN</small><b>Human Fall Flat</b><em>End on slapstick, not a 40-minute inventory screen.</em></span><strong>$5.99</strong></div></div>
+                </div>
+              </article>
+            </section>
+
+            <section class="prep-checklist">
+              <div><span class="eyebrow">HOST CHECKLIST</span><h2>Do this before chair seven arrives</h2></div>
+              <ul>
+                <li><input type="checkbox" id="prep-1" /><label for="prep-1"><b>Pre-download the top three</b><span>Steam can transfer game files over the local network.</span></label></li>
+                <li><input type="checkbox" id="prep-2" /><label for="prep-2"><b>Launch every game once</b><span>Let redistributables and firewall prompts get their little moment.</span></label></li>
+                <li><input type="checkbox" id="prep-3" /><label for="prep-3"><b>Create the Valheim server</b><span>Use a password and test one remote join before the weekend.</span></label></li>
+                <li><input type="checkbox" id="prep-4" /><label for="prep-4"><b>Put controllers on one charger</b><span>Pummel Party supports mixed local and online play.</span></label></li>
+              </ul>
+            </section>
+          </section>
+
+          <section class="view" id="shortlist-view" data-view-panel="shortlist">
+            <div class="topbar">
+              <div class="crumb"><span>LAN WEEKEND</span><i>/</i><b>SHORTLIST</b></div>
+              <button class="back-link" data-view="discover" type="button">← Back to games</button>
+            </div>
+            <section class="shortlist-hero">
+              <div><span class="kicker">YOUR MAYBE PILE</span><h1>Build the lobby.</h1><p>Every total assumes seven separate Steam copies. Free games still count as excellent financial planning.</p></div>
+              <div class="shortlist-total-card"><span>ALL 7 COPIES</span><strong id="shortlist-group-total">$0.00</strong><small id="shortlist-per-person">$0.00 per person</small></div>
+            </section>
+            <div class="shortlist-toolbar"><div><b id="shortlist-title-count">0 games</b><span id="shortlist-savings">$0.00 saved vs. list</span></div><button id="clear-shortlist" type="button">Clear shortlist</button></div>
+            <div class="shortlist-grid" id="shortlist-grid"></div>
+            <div class="shortlist-empty" id="shortlist-empty">
+              <div class="empty-heart">♡</div>
+              <h2>No games shortlisted yet</h2>
+              <p>Tap the heart on any game that makes the group chat light up.</p>
+              <button class="primary-btn" data-view="discover" type="button">Browse full-squad picks</button>
+            </div>
+          </section>
+        </main>
+
+        <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+          <button class="mobile-bottom-item active" data-view="discover" type="button">
+            <span aria-hidden="true">⌁</span>
+            <b>Discover</b>
+          </button>
+          <button class="mobile-bottom-item" data-view="planner" type="button">
+            <span aria-hidden="true">▤</span>
+            <b>Weekend</b>
+          </button>
+          <button class="mobile-bottom-item" data-view="shortlist" type="button">
+            <span aria-hidden="true">♡</span>
+            <b>Saved</b>
+            <i id="bottom-shortlist-count">0</i>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <dialog class="info-dialog" id="info-dialog">
+      <button class="dialog-close" id="close-dialog" type="button" aria-label="Close">×</button>
+      <span class="kicker">RESEARCH NOTES</span>
+      <h2>Real data, useful caveats.</h2>
+      <p>This board is a curated buying aid, not an automated storefront scrape. Prices and review totals were checked against Steam’s US store data on June 27, 2026.</p>
+      <div class="method-grid">
+        <div><span>01</span><b>Player caps</b><p>Official store descriptions and developer-supported server limits. Asterisks flag mode or config requirements.</p></div>
+        <div><span>02</span><b>LAN fit</b><p>Our editorial score: group coverage, time-to-fun, sale value, review sentiment, and setup friction.</p></div>
+        <div><span>03</span><b>Group totals</b><p>Seven copies at the current USD price, before tax. Bundles, existing ownership, and Steam Families are excluded.</p></div>
+        <div><span>04</span><b>Native LAN</b><p>Only tagged where Steam lists LAN play. Most “online” games still need internet even when everyone is in one room.</p></div>
+      </div>
+      <div class="source-links">
+        <a href="https://steamdb.info/sales/history/" target="_blank" rel="noreferrer">SteamDB sale calendar ↗</a>
+        <a href="https://store.steampowered.com/" target="_blank" rel="noreferrer">Steam Store ↗</a>
+        <a href="https://www.co-op.gg/steam/online/8-player" target="_blank" rel="noreferrer">8+ player cross-check ↗</a>
+      </div>
+      <small>Steam and game artwork are property of their respective owners. Sale ends July 9, 2026; storefront prices can change.</small>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><b>Added to shortlist</b></div>
+
+    <script src="app.js?v=4"></script>
+  </body>
+</html>
